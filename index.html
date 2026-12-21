@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منصة منع هدر الطاقة والوقود — ReturnTrue</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2325313F'/%3E%3Cpath d='M32 9c7 9.5 13 16.6 13 25a13 13 0 1 1-26 0c0-8.4 6-15.5 13-25Z' fill='none' stroke='%23FFFFFF' stroke-width='3.4'/%3E%3Cpath d='M35.5 24 27 38h6l-2.2 9L39.5 33h-6l2-9Z' fill='%234C9AFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Bitter:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="root"><div id="rt-loading" dir="rtl" lang="ar" style="font-family:Alexandria,Tahoma,sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#F9FBFB;color:#264653"><style>@keyframes rt-spin{to{transform:rotate(360deg)}}</style><div style="width:38px;height:38px;border-radius:50%;border:4px solid #d8e4e2;border-top-color:#2A9D8F;animation:rt-spin .8s linear infinite"></div><div style="font-size:15px">جارٍ التحميل…</div></div></div>
+<script>
+(function () {
+  var loading = document.getElementById("rt-loading");
+  try {
+    if (loading && window.localStorage.getItem("rt-theme-v3") === "dark") {
+      loading.style.background = "#000000";
+      loading.style.color = "#E6F0EE";
+    }
+  } catch (e) {}
+  function stillLoading() { return !!document.getElementById("rt-loading"); }
+  function freshReload() {
+    window.location.replace(window.location.pathname + "?rt=" + Date.now() + window.location.hash);
+  }
+  function showFallback(force) {
+    var root = document.getElementById("root");
+    if (!root || (!force && !stillLoading())) return;
+    var dark = false;
+    try { dark = window.localStorage.getItem("rt-theme-v3") === "dark"; } catch (e) {}
+    var bg = dark ? "#000000" : "#F9FBFB", card = dark ? "#0A0A0A" : "#ffffff";
+    var ink = dark ? "#E6F0EE" : "#264653", line = dark ? "#262626" : "#d8e4e2";
+    root.innerHTML = '<div dir="rtl" lang="ar" style="font-family:Alexandria,Tahoma,sans-serif;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:' + bg + ';color:' + ink + ';box-sizing:border-box"><div style="max-width:440px;width:100%;background:' + card + ';border:1px solid ' + line + ';padding:28px;text-align:center;box-sizing:border-box"><h1 style="font-size:20px;margin:0 0 10px">ما قدرت الصفحة تحمل</h1><p style="margin:0 0 20px;line-height:1.8;font-size:14px">غالباً نسخة قديمة محفوظة بمتصفحك أو بيانات جلسة قديمة. جرّب إعادة التحميل، وإذا ضلّت المشكلة امسح الجلسة المحفوظة وسجّل دخولك من جديد.</p><button id="rt-boot-reload" type="button" style="display:block;width:100%;padding:12px 16px;margin-bottom:10px;border:0;background:#2A9D8F;color:#fff;font-size:15px;cursor:pointer;font-family:inherit">إعادة تحميل الصفحة</button><button id="rt-boot-clear" type="button" style="display:block;width:100%;padding:12px 16px;border:1px solid #b42318;background:' + card + ';color:#b42318;font-size:15px;cursor:pointer;font-family:inherit">مسح الجلسة المحفوظة والدخول من جديد</button></div></div>';
+    document.getElementById("rt-boot-reload").onclick = freshReload;
+    document.getElementById("rt-boot-clear").onclick = function () {
+      try {
+        [window.localStorage, window.sessionStorage].forEach(function (store) {
+          Object.keys(store).filter(function (k) { return k.indexOf("rt-") === 0 || k.indexOf("sb-") === 0; }).forEach(function (k) { store.removeItem(k); });
+        });
+      } catch (e) {}
+      window.location.hash = "";
+      freshReload();
+    };
+  }
+  var bootStart = Date.now();
+  function bootFailed(force) {
+    if (!force && !stillLoading()) return;
+    var last = 0;
+    try { last = +window.sessionStorage.getItem("rt-boot-retry") || 0; } catch (e) {}
+    if (Date.now() - last > 60000) {
+      try { window.sessionStorage.setItem("rt-boot-retry", String(Date.now())); } catch (e) {}
+      freshReload();
+      return;
+    }
+    showFallback(force);
+  }
+  window.addEventListener("error", function (e) {
+    if (!stillLoading() && !(e && e.target && e.target.tagName === "SCRIPT")) return;
+    if (e && e.target && e.target.tagName === "SCRIPT" && Date.now() - bootStart < 15000) setTimeout(function () { bootFailed(true); }, 300);
+    else if (e && e.message) setTimeout(bootFailed, 500);
+  }, true);
+  window.addEventListener("unhandledrejection", function () {
+    if (stillLoading()) setTimeout(bootFailed, 500);
+  });
+  setTimeout(bootFailed, 8000);
+})();
+</script>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
