@@ -1447,6 +1447,10 @@ ICON_PATHS.close='<path d="M6 6l12 12M18 6L6 18"/>';
 ICON_PATHS.eye='<path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';
 ICON_PATHS.copy='<rect x="9" y="9" width="11" height="11"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>';
 ICON_PATHS.key='<circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16 7l3 3M13.5 9.5l2.5 2.5"/>';
+ICON_PATHS.edit='<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/>';
+ICON_PATHS.lock='<rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/>';
+ICON_PATHS.unlock='<rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 7.7-1.6"/><path d="M12 15v2"/>';
+ICON_PATHS.power='<path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/>';
 function reportRows(){
   const f=facData();
   return [

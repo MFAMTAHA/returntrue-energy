@@ -2,7 +2,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import { alertSignature, alertKindOf, alertValueOf, dedupeAlerts, dedupeOpenTasks, normText, normNoNums, taskKeyOf, branchKeyOf, monitoredKeyOf, readingKeyOf } from "./dedupe.js";
 import * as C from "./core.js";
 import {
-  Icon, Dropdown, DatePicker, SevChip, StatusChip, LineChart, Sparkline,
+  Icon, ActionButton, Dropdown, DatePicker, SevChip, StatusChip, LineChart, Sparkline,
   Delta, Count, Empty, Trunc, NameCell, Wrap, PrimarySub, useApp,
 } from "./ui.jsx";
 import {
@@ -978,9 +978,8 @@ function ReadingsManager({ go }) {
         <td>{r.device_id && devById(r.device_id) ? devById(r.device_id).name : "—"}</td>
         <td dir="ltr"><b>{C.fmt(r.value)}</b> {r.kind === "diesel" ? "L" : "kWh"}</td>
         <td>{C.fmt(readingCost(r))} {t("jod")}</td>
-        <td><button type="button" className="btn btn-icon btn-icon-danger"
-          aria-label={t("deleteReading")} title={t("deleteReading")}
-          onClick={() => remove(r.id)}><Icon name="trash" /></button></td>
+        <td><div className="ea"><ActionButton icon="trash" tone="danger" label={t("deleteReading")}
+          onClick={() => remove(r.id)} /></div></td>
       </tr>)}</tbody>
     </table></div>
     : <div className="empty-state mt"><b>{t("noReadingsYet")}</b>
@@ -1316,8 +1315,8 @@ export function AccountBranches() {
             <td>{b.region}</td><td>{b.facility_type || "—"}</td>
             <td>{C.fmt(branchStats(b.id).cost)} {t("jod")}</td>
             <td>{!S.employee && <div className="ea">
-              <button type="button" className="btn btn-edit btn-sm" onClick={() => { setEditId(b.id); setForm({ name: b.name, region: b.region || "", address: b.address || "", facilityType: b.facility_type || "" }); }}>{t("editBranch")}</button>
-              <button type="button" className="btn btn-icon btn-icon-danger" aria-label={t("deleteEmp")} title={t("deleteEmp")} onClick={() => remove(b.id)}><Icon name="trash" /></button>
+              <ActionButton icon="edit" tone="edit" label={t("editBranch")} onClick={() => { setEditId(b.id); setForm({ name: b.name, region: b.region || "", address: b.address || "", facilityType: b.facility_type || "" }); }} />
+              <ActionButton icon="trash" tone="danger" label={t("deleteEmp")} onClick={() => remove(b.id)} />
             </div>}</td>
           </tr>)}</tbody>
         </table></div>}
@@ -1464,10 +1463,10 @@ export function AccountFacilities() {
           <td><b>{a.monitored.filter(m => m.branch_id === b.id).length}</b></td>
           <td>{C.fmt(branchStats(b.id).cost)} {t("jod")}</td>
           <td><div className="ea">
-            <button type="button" className="btn btn-view"
-              onClick={() => { setSelId(b.id); setMonEditId(null); app.bump(); }}>{t("viewMon")}</button>
-            <button type="button" className="btn btn-edit" onClick={() => go("branches")}>{t("viewBranch")}</button>
-            <button type="button" className="btn btn-danger" onClick={() => delFac(b.id)}>{t("deleteEmp")}</button>
+            <ActionButton icon="eye" tone="view" label={t("viewMon")}
+              onClick={() => { setSelId(b.id); setMonEditId(null); app.bump(); }} />
+            <ActionButton icon="branches" tone="edit" label={t("viewBranch")} onClick={() => go("branches")} />
+            <ActionButton icon="trash" tone="danger" label={t("deleteEmp")} onClick={() => delFac(b.id)} />
           </div></td>
         </tr>)}</tbody>
       </table></div>
@@ -1490,8 +1489,8 @@ export function AccountFacilities() {
             <td><b>{m.value != null ? C.fmt(m.value) : "—"}</b></td><td>{m.unit || "—"}</td>
             <td>{m.threshold == null ? "—" : C.fmt(m.threshold)}</td>
             <td><div className="ea">
-              <button type="button" className="btn btn-edit" onClick={() => setMonEditId(m.id)}>{t("editEmp")}</button>
-              <button type="button" className="btn btn-danger" onClick={() => delMon(m.id)}>{t("deleteEmp")}</button>
+              <ActionButton icon="edit" tone="edit" label={t("editEmp")} onClick={() => setMonEditId(m.id)} />
+              <ActionButton icon="trash" tone="danger" label={t("deleteEmp")} onClick={() => delMon(m.id)} />
             </div></td>
           </tr>)}</tbody>
         </table></div>
@@ -1687,12 +1686,11 @@ export function AccountEmployees() {
             </div></td>
             <td className="num-c"><b>{c.open}</b></td><td className="num-c"><b>{c.done}</b></td>
             <td><div className="ea">
-              <button type="button" className="btn btn-edit" onClick={() => openForm(e.id)}>{t("editEmp")}</button>
+              <ActionButton icon="edit" tone="edit" label={t("editEmp")} onClick={() => openForm(e.id)} />
               {e.active === false
-                ? <button type="button" className="btn btn-save" onClick={() => setActive(e, true)}>{t("activate")}</button>
-                : <button type="button" className="btn btn-cancel" onClick={() => setActive(e, false)}>{t("deactivate")}</button>}
-              <button type="button" className="btn btn-danger" onClick={() => remove(e.id)}>
-                <Icon name="trash" /> {t("deleteEmp")}</button>
+                ? <ActionButton icon="unlock" tone="success" label={t("activate")} onClick={() => setActive(e, true)} />
+                : <ActionButton icon="lock" tone="warn" label={t("deactivate")} onClick={() => setActive(e, false)} />}
+              <ActionButton icon="trash" tone="danger" label={t("deleteEmp")} onClick={() => remove(e.id)} />
             </div></td>
           </tr>;
         })}</tbody></table></div>
@@ -1767,16 +1765,16 @@ function AccountResetRequests() {
                 aria-label={t("newPass")} value={newPass} autoFocus
                 onChange={e => setNewPass(e.target.value)}
                 onKeyDown={e => { if (e.key === "Enter") savePass(r); }} />
-              <button type="button" className="btn btn-save btn-sm" disabled={busyId === r.id}
-                onClick={() => savePass(r)}>{busyId === r.id ? t("working") : t("saveNewPass")}</button>
-              <button type="button" className="btn btn-cancel btn-sm"
-                onClick={() => { setResetId(null); setNewPass(""); }}>{t("cancelBtn")}</button>
+              <ActionButton icon="check" tone="success" disabled={busyId === r.id}
+                label={busyId === r.id ? t("working") : t("saveNewPass")} onClick={() => savePass(r)} />
+              <ActionButton icon="close" tone="neutral" label={t("cancelBtn")}
+                onClick={() => { setResetId(null); setNewPass(""); }} />
             </div>
           : <div className="ea">
-              <button type="button" className="btn btn-edit" disabled={busyId === r.id}
-                onClick={() => { setResetId(r.id); setNewPass(""); }}>{t("setNewPass")}</button>
-              <button type="button" className="btn btn-danger" disabled={busyId === r.id}
-                onClick={() => reject(r)}>{t("rejectReq")}</button>
+              <ActionButton icon="key" tone="edit" disabled={busyId === r.id} label={t("setNewPass")}
+                onClick={() => { setResetId(r.id); setNewPass(""); }} />
+              <ActionButton icon="close" tone="danger" disabled={busyId === r.id} label={t("rejectReq")}
+                onClick={() => reject(r)} />
             </div>}</td>
       </tr>)}</tbody></table></div>
       : <p className="mu">{t("noResetReqs")}</p>}
@@ -2028,11 +2026,10 @@ export function AccountTasks() {
             <td><TaskStatusChip tk={tk} /></td>
             <td>{tk.due_date ? C.fmtDateShort(tk.due_date) : t("noDue")}</td>
             <td><div className="ea">
-              <button type="button" className="btn btn-view btn-sm"
-                onClick={() => openAccTask(app, tk.id)}>{t("viewTask")}</button>
-              {!S.employee && <button type="button" className="btn btn-icon btn-icon-danger"
-                aria-label={t("deleteTask")} title={t("deleteTask")}
-                onClick={() => remove(tk.id)}><Icon name="trash" /></button>}
+              <ActionButton icon="eye" tone="view" label={t("viewTask")}
+                onClick={() => openAccTask(app, tk.id)} />
+              {!S.employee && <ActionButton icon="trash" tone="danger" label={t("deleteTask")}
+                onClick={() => remove(tk.id)} />}
             </div></td>
           </tr>)}
         </tbody></table></div>
@@ -2528,9 +2525,8 @@ export function AccountDevices() {
               <td>{seen ? C.agoLabel(Math.round((Date.now() - seen) / 60000)) : t("noContact")}</td>
               <td><Battery d={d} /></td>
               <td><Signal d={d} /></td>
-              <td><button type="button" className="btn btn-icon btn-icon-danger"
-                aria-label={t("deleteEmp")} title={t("deleteEmp")}
-                onClick={e => remove(e, d.id)}><Icon name="trash" /></button></td>
+              <td><div className="ea"><ActionButton icon="trash" tone="danger" label={t("deleteEmp")}
+                onClick={e => remove(e, d.id)} /></div></td>
             </tr>;
           })}</tbody>
         </table></div>

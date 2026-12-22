@@ -8,6 +8,11 @@ export function Icon({ name }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
     dangerouslySetInnerHTML={{ __html: ICON_PATHS[name] || "" }} />;
 }
+export function ActionButton({ icon, label, tone = "neutral", onClick, disabled }) {
+  return <button type="button" className={"btn btn-icon btn-icon-" + tone}
+    aria-label={label} title={label} disabled={disabled} onClick={onClick}>
+    <Icon name={icon} /></button>;
+}
 export function Logo() {
   return <svg viewBox="0 0 64 64" role="img" aria-label="ReturnTrue"><rect width="64" height="64" style={{ fill: "var(--logo-bg)" }} /><path d="M32 9c7 9.5 13 16.6 13 25a13 13 0 1 1-26 0c0-8.4 6-15.5 13-25Z" fill="none" style={{ stroke: "var(--logo-drop)" }} strokeWidth="3.4" /><path d="M35.5 24 27 38h6l-2.2 9L39.5 33h-6l2-9Z" style={{ fill: "var(--logo-bolt)" }} /></svg>;
 }

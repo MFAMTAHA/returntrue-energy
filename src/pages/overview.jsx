@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import * as C from "../core.js";
 import {
-  Icon, Trunc, NameCell, Wrap, Delta, Empty, SevChip, StatusChip,
+  Icon, ActionButton, Trunc, NameCell, Wrap, Delta, Empty, SevChip, StatusChip,
   Dropdown, LineChart, Sparkline, Count, useApp,
 } from "../ui.jsx";
 
@@ -259,8 +259,8 @@ function TasksTable({ app, list, showEmp, empty }) {
         <td>{tk.alertId
           ? <span className="ch ch-blue">#{tk.alertId}</span>
           : tk.related ? <Wrap text={taskText(tk.related)} /> : "—"}</td>
-        <td><button type="button" className="btn btn-view btn-sm"
-          onClick={() => openTaskModal(app, tk.id)}>{t("viewTask")}</button></td>
+        <td><div className="ea"><ActionButton icon="eye" tone="view" label={t("viewTask")}
+          onClick={() => openTaskModal(app, tk.id)} /></div></td>
       </tr>)}
     </tbody>
   </table></div>;

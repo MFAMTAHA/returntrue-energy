@@ -86,15 +86,23 @@ a{color:var(--b)}
 .btn-lg{padding:14px 20px;font-size:1rem;font-weight:600;border-radius:0}
 .btn-sm{padding:4px 10px;font-size:.82rem;border-radius:0;min-height:32px}
 
-.btn-icon{width:32px;height:32px;min-width:32px;min-height:32px;
+.btn-icon{--ic:var(--m);width:32px;height:32px;min-width:32px;min-height:32px;
   padding:0;flex:0 0 auto;line-height:1;display:inline-flex;align-items:center;justify-content:center;
-  border:1px solid var(--l);background:var(--sf);border-radius:0;cursor:pointer}
-.btn-icon svg{width:15px;height:15px;display:block;flex:0 0 auto}
-.btn-icon-danger{background:color-mix(in srgb,var(--r) 10%,var(--sf));
-  border-color:color-mix(in srgb,var(--r) 38%,var(--l));color:var(--r)}
-.btn-icon-danger:hover{background:color-mix(in srgb,var(--r) 18%,var(--sf));
-  border-color:var(--r);color:var(--r)}
-.btn-icon:focus-visible{outline:2px solid var(--r);outline-offset:1px}
+  border:1px solid color-mix(in srgb,var(--ic) 38%,var(--l));
+  background:color-mix(in srgb,var(--ic) 10%,var(--sf));color:var(--ic);border-radius:0;cursor:pointer}
+.btn-icon svg{width:16px;height:16px;display:block;flex:0 0 auto}
+.btn-icon-edit{--ic:var(--b)}
+.btn-icon-view{--ic:var(--sensor)}
+.btn-icon-warn{--ic:var(--a)}
+.btn-icon-success{--ic:var(--g)}
+.btn-icon-danger{--ic:var(--r)}
+.btn-icon-neutral{--ic:var(--m)}
+.btn-icon:hover{background:color-mix(in srgb,var(--ic) 18%,var(--sf));
+  border-color:var(--ic);color:var(--ic)}
+.btn-icon:focus-visible{outline:2px solid var(--ic);outline-offset:1px}
+.btn-icon:disabled{opacity:.45;cursor:not-allowed}
+.btn-icon:disabled:hover{background:color-mix(in srgb,var(--ic) 10%,var(--sf));
+  border-color:color-mix(in srgb,var(--ic) 38%,var(--l))}
 .btn-blue{--c:var(--b)}.btn-amber{--c:var(--a)}.btn-teal{--c:var(--t)}
 .btn-red,.btn-dg{--c:var(--r)}
 .btn-bs{--c:var(--b);--cs:var(--b)}.btn-ts{--c:var(--t);--cs:var(--t)}
@@ -582,6 +590,7 @@ textarea.csv{min-height:110px;font-family:ui-monospace,monospace;direction:ltr;t
   table{font-size:.92rem}
   .tw table{min-width:480px}
   .ea .btn{padding:7px 10px}
+  .ea .btn-icon{padding:0;min-height:36px}
   .pm-grid{grid-template-columns:1fr 1fr}
   .fac-form>*{flex:1 1 100%}
   .mo{padding:10px}
@@ -665,9 +674,9 @@ textarea.csv{min-height:110px;font-family:ui-monospace,monospace;direction:ltr;t
 .emp-table th:nth-child(3){width:8%}
 .emp-table th:nth-child(4){width:10%}
 .emp-table th:nth-child(5){width:10%}
-.emp-table th:nth-child(6){width:14%}
+.emp-table th:nth-child(6){width:25%}
 .emp-table th:nth-child(7),.emp-table th:nth-child(8){width:6%}
-.emp-table th:nth-child(9){width:23%}
+.emp-table th:nth-child(9){width:12%}
 .emp-table .num-c{text-align:center}
 .emp-table .cred{white-space:nowrap;font-size:.92rem}
 .emp-table .pm-tags{max-width:240px}
@@ -680,6 +689,8 @@ textarea.csv{min-height:110px;font-family:ui-monospace,monospace;direction:ltr;t
 .ea{display:flex;flex-wrap:nowrap;gap:5px;justify-content:flex-end;white-space:nowrap}
 .ea .btn{padding:4px 9px;font-size:.8rem;border-radius:0;line-height:1.5;min-height:30px}
 .ea .btn svg{width:14px;height:14px;flex:0 0 auto}
+.ea .btn-icon{padding:0;min-height:32px}
+.ea .btn-icon svg{width:16px;height:16px}
 .emp-inactive{opacity:.62}
 
 .sensor-sum{grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr))}
@@ -840,6 +851,7 @@ textarea.csv{min-height:110px;font-family:ui-monospace,monospace;direction:ltr;t
   .modal h3{padding-inline-end:46px;line-height:1.45}
   .cb .btn{height:48px}
   .ea .btn{min-height:40px}
+  .ea .btn-icon{height:36px;min-height:36px;padding:0}
   .as-row{gap:8px 10px}
   .as-row .ch{padding:2px 8px;font-size:.78rem}
   .dr{width:min(320px,92vw)}
@@ -918,7 +930,7 @@ tbody tr.task-row-low td{background:var(--row-low)}
   border-radius:0;padding:10px 14px;font-weight:600;margin:14px 0 0}
 .req-sub{margin-top:22px}
 #resetRequests,#accountRequests{scroll-margin-top:76px}
-.req-pass{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:240px}
+.req-pass{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;min-width:240px}
 .req-pass input{flex:1;min-width:130px;padding:8px 10px}
 @media (max-width:560px){.req-pass{min-width:0}.lg-forgot .lk,.lg-create .lk{min-height:42px}}
 .lg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px 0 6px;border:1px solid var(--l)}

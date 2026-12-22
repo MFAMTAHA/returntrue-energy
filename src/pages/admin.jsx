@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as C from "../core.js";
-import { Icon, Trunc, Wrap, PrimarySub, Empty, Dropdown, Sparkline, Count, useApp } from "../ui.jsx";
+import { Icon, ActionButton, Trunc, Wrap, PrimarySub, Empty, Dropdown, Sparkline, Count, useApp } from "../ui.jsx";
 
 const { S, t, ar, nm, fmt, fmtShort, pct1, loc } = C;
 
@@ -257,11 +257,12 @@ export function Facilities() {
           <td><b>{C.monItems(f.id).length}</b></td>
           <td>{statusChip(f)}</td>
           <td><div className="ea">
-            <button className="btn btn-view"
-              onClick={() => { S.facDetail = f.id; S.monEdit = null; bump(); }}>{t("viewMon")}</button>
-            {admin ? <button className={"btn " + (S.activeFacs.includes(f.id) ? "btn-cancel" : "btn-save")}
-              onClick={() => useFac(f.id)}>{S.activeFacs.includes(f.id) ? t("deactFac") : t("useFac")}</button> : null}
-            {admin ? <button className="btn btn-danger" onClick={() => delFac(f.id)}>{t("deleteEmp")}</button> : null}
+            <ActionButton icon="eye" tone="view" label={t("viewMon")}
+              onClick={() => { S.facDetail = f.id; S.monEdit = null; bump(); }} />
+            {admin ? <ActionButton icon="power" tone={S.activeFacs.includes(f.id) ? "warn" : "success"}
+              label={S.activeFacs.includes(f.id) ? t("deactFac") : t("useFac")}
+              onClick={() => useFac(f.id)} /> : null}
+            {admin ? <ActionButton icon="trash" tone="danger" label={t("deleteEmp")} onClick={() => delFac(f.id)} /> : null}
           </div></td>
         </tr>)}</tbody>
       </table></div>
@@ -281,8 +282,8 @@ export function Facilities() {
             <td><b>{m.value}</b></td><td>{m.unit}</td>
             <td>{m.threshold === "" || m.threshold == null ? "—" : m.threshold}</td>
             <td><div className="ea">
-              <button className="btn btn-edit" onClick={() => { S.monEdit = m.id; bump(); }}>{t("editEmp")}</button>
-              <button className="btn btn-danger" onClick={() => delMon(m.id)}>{t("deleteEmp")}</button>
+              <ActionButton icon="edit" tone="edit" label={t("editEmp")} onClick={() => { S.monEdit = m.id; bump(); }} />
+              <ActionButton icon="trash" tone="danger" label={t("deleteEmp")} onClick={() => delMon(m.id)} />
             </div></td>
           </tr>)}</tbody>
         </table></div>
@@ -822,9 +823,8 @@ export function Sensors() {
               <td>{d.mins == null ? t("noContact") : agoLabel(d.mins)}</td>
               <td><Battery d={d} /></td>
               <td><Signal d={d} /></td>
-              <td><button className="btn btn-icon btn-icon-danger"
-                aria-label={t("deleteEmp")} title={t("deleteEmp")}
-                onClick={e => delDevice(e, d)}><Icon name="trash" /></button></td>
+              <td><div className="ea"><ActionButton icon="trash" tone="danger" label={t("deleteEmp")}
+                onClick={e => delDevice(e, d)} /></div></td>
             </tr>;
           })}</tbody>
         </table></div>

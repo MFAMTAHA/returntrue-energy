@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import * as C from "../core.js";
-import { Icon, Trunc, NameCell, Wrap, Empty, SevChip, Dropdown, DatePicker, useApp } from "../ui.jsx";
+import { Icon, ActionButton, Trunc, NameCell, Wrap, Empty, SevChip, Dropdown, DatePicker, useApp } from "../ui.jsx";
 
 const { S, t, ar, nm, fmt, EMP_TYPES, EMP_PAGE_OPTIONS, BRANCHES, TANKS, GENS, FLEET,
   defaultPages, cleanPages, empTypeLabel, empName, branchName, taskText, empById,
@@ -114,8 +114,8 @@ export function TasksTable({ list, showEmp, empty }) {
         <td>{tk.due ? fmtDateShort(tk.due) : t("noDue")}</td>
         <td>{tk.alertId ? <span className="ch ch-blue">#{tk.alertId}</span>
           : tk.related ? <Wrap text={taskText(tk.related)} /> : "—"}</td>
-        <td><button className="btn btn-view btn-sm"
-          onClick={() => openTaskModal(app, tk.id)}>{t("viewTask")}</button></td>
+        <td><div className="ea"><ActionButton icon="eye" tone="view" label={t("viewTask")}
+          onClick={() => openTaskModal(app, tk.id)} /></div></td>
       </tr>)}
     </tbody></table></div>;
 }
@@ -297,13 +297,12 @@ export function Employees() {
             </div></td>
             <td className="num-c"><b>{c.open}</b></td><td className="num-c"><b>{c.done}</b></td>
             <td><div className="ea">
-              <button className="btn btn-edit"
-                onClick={() => openEmployeeModal(app, e.id)}>{t("editEmp")}</button>
+              <ActionButton icon="edit" tone="edit" label={t("editEmp")}
+                onClick={() => openEmployeeModal(app, e.id)} />
               {e.active === false
-                ? <button className="btn btn-save" onClick={() => setActive(e.id, true)}>{t("activate")}</button>
-                : <button className="btn btn-cancel" onClick={() => setActive(e.id, false)}>{t("deactivate")}</button>}
-              <button className="btn btn-danger" onClick={() => remove(e.id)}>
-                <Icon name="trash" /> {t("deleteEmp")}</button>
+                ? <ActionButton icon="unlock" tone="success" label={t("activate")} onClick={() => setActive(e.id, true)} />
+                : <ActionButton icon="lock" tone="warn" label={t("deactivate")} onClick={() => setActive(e.id, false)} />}
+              <ActionButton icon="trash" tone="danger" label={t("deleteEmp")} onClick={() => remove(e.id)} />
             </div></td>
           </tr>;
         })}</tbody></table></div>
@@ -358,9 +357,8 @@ export function AccountRequests() {
         <td dir="ltr"><code>{r.username}</code></td>
         <td>{fmtDateTime(r.createdAt)}</td>
         <td><div className="ea">
-          <button className="btn btn-save" onClick={() => approve(r.id)}>
-            <Icon name="check" /> {t("approveReq")}</button>
-          <button className="btn btn-danger" onClick={() => reject(r.id)}>{t("rejectReq")}</button>
+          <ActionButton icon="check" tone="success" label={t("approveReq")} onClick={() => approve(r.id)} />
+          <ActionButton icon="close" tone="danger" label={t("rejectReq")} onClick={() => reject(r.id)} />
         </div></td>
       </tr>)}</tbody></table></div>
       : <p className="mu">{t("noAccountReqs")}</p>}
@@ -382,16 +380,15 @@ export function AccountRequests() {
                   aria-label={t("newPass")} value={newPass} autoFocus
                   onChange={e => setNewPass(e.target.value)}
                   onKeyDown={e => { if (e.key === "Enter") savePass(r.id); }} />
-                <button className="btn btn-save btn-sm" onClick={() => savePass(r.id)}>
-                  {t("saveNewPass")}</button>
-                <button className="btn btn-cancel btn-sm"
-                  onClick={() => { setResetId(null); setNewPass(""); }}>{t("cancelBtn")}</button>
+                <ActionButton icon="check" tone="success" label={t("saveNewPass")} onClick={() => savePass(r.id)} />
+                <ActionButton icon="close" tone="neutral" label={t("cancelBtn")}
+                  onClick={() => { setResetId(null); setNewPass(""); }} />
               </div>
             : <div className="ea">
-                <button className="btn btn-edit" onClick={() => { setResetId(r.id); setNewPass(""); }}>
-                  {t("setNewPass")}</button>
-                <button className="btn btn-danger" onClick={() => rejectReset(r.id)}>
-                  {t("rejectReq")}</button>
+                <ActionButton icon="key" tone="edit" label={t("setNewPass")}
+                  onClick={() => { setResetId(r.id); setNewPass(""); }} />
+                <ActionButton icon="close" tone="danger" label={t("rejectReq")}
+                  onClick={() => rejectReset(r.id)} />
               </div>}</td>
         </tr>;
       })}</tbody></table></div>
